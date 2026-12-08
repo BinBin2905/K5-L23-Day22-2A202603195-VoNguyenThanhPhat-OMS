@@ -31,11 +31,14 @@ Các thay đổi chính:
 | wa15 | Child_seat S5 bị trẻ che một phần nhưng occluded=false | Bật occluded=true |
 | wa05, wa18 | Chưa đủ bằng chứng rõ để xác định trạng thái dây an toàn | Đổi belt thành unknown |
 | wa05, wa18 | Có nghi vấn box chưa bao hết phần chân | Kiểm lại phần người nhìn thấy và giữ nguyên box |
+| wa05 | Person có dưới 6 điểm visible theo xác nhận của người review | Nhóm quyết định không gán skeleton do thiếu căn cứ đặt điểm; giữ box OMS và đề nghị Coach đối chiếu scope |
 | wa09 | Skeleton có dưới 6 điểm visible | Giữ UNCERTAIN_SCOPE và ghi lý do để Coach đối chiếu |
 
 Ở wa05 và wa18, nhóm kiểm lại phạm vi box trên CVAT và xác nhận phần người nhìn thấy đã nằm trong box. Vì vậy, nhóm giữ nguyên tọa độ thay vì mở rộng theo phần không quan sát được.
 
 Ở wa09, người cúi sát mép phải và nhiều khớp bị che. Nhóm giữ trạng thái điểm theo bằng chứng trong ảnh, không đổi điểm thành visible chỉ để làm mất cảnh báo. Skeleton được giữ ở UNCERTAIN_SCOPE.
+
+Ở wa05, người review xác nhận có dưới 6 điểm visible do nhiều mốc bị che và ảnh tối. Nhóm quyết định không gán skeleton, giữ box person trong OMS và ghi ngoại lệ để Coach đối chiếu. Dưới 6 điểm visible không tự động có nghĩa là cấm gán skeleton; nếu vẫn xác định được mốc đầu thì thuộc UNCERTAIN_SCOPE và cần người phụ trách quyết định.
 
 Kết quả checker:
 
@@ -47,7 +50,7 @@ Kết quả checker:
 | ERROR | 0 | 0 |
 | REVIEW | 8 | 9 |
 
-Bản cuối gồm 20 box person, 14 box child_seat và 5 box item. Có 9 skeleton trên 8 ảnh pose vì một ảnh có thể có nhiều người.
+Bản cuối gồm 20 box person, 14 box child_seat và 5 box item. File Pose chứa đủ 8 ảnh theo danh sách yêu cầu; 7 ảnh có tổng cộng 9 skeleton, riêng wa05 không có skeleton theo quyết định review nêu trên.
 
 Bản before có 7 cảnh báo R_CHILD_REVIEW_FLAG và 1 R_SCOPE. Sau khi sửa, bản after có 8 R_PENDING do các box trẻ đã bật can_review và 1 R_SCOPE tại wa09. Vì vậy, số REVIEW tăng từ 8 lên 9 không có nghĩa là số lỗi tăng.
 
@@ -56,7 +59,7 @@ Bản before có 7 cảnh báo R_CHILD_REVIEW_FLAG và 1 R_SCOPE. Sau khi sửa,
 
 Nhóm đã hoàn thành [phiếu QC](../../qc/qc_form.csv) và [review log](../../qc/review_log.csv). Bản cuối có 0 ERROR và 9 REVIEW, gồm 8 R_PENDING do bật can_review cho trẻ và 1 R_SCOPE tại wa09 đã ghi rõ lý do giữ nguyên.
 
-**Đề xuất Release:** 8 mục QC đạt; các vấn đề đã được sửa hoặc có bằng chứng giữ nguyên. Coach đối chiếu gold và duyệt quyết định cuối cùng.
+**Đề xuất Release của nhóm, chờ Coach duyệt:** 8 mục QC đạt; các vấn đề đã được sửa hoặc có lý do giữ nguyên. Riêng wa05, nhóm quyết định không gán skeleton dựa trên xác nhận dưới 6 điểm visible; wa09 giữ UNCERTAIN_SCOPE. Hai ca pose được ghi rõ để Coach đối chiếu; nhóm chưa có gold để xác nhận tỷ lệ lỗi theo rubric.
 
 ## Phân công và lệnh chạy lại
 

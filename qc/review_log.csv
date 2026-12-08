@@ -1,18 +1,19 @@
 image,issue,status,reason,reviewer
-d22_wa15.jpg,VIS_AGE: person S5 bị gán adult và chưa bật can_review,fixed,"Đã sửa age=child và bật can_review=true cho trẻ ngồi trên ghế trẻ em S5; xác nhận trong XML bản cuối",Hà Thanh Tùng
-d22_wa05.jpg,VIS_BELT: person S3 được gán not_fastened khi thiếu bằng chứng,fixed,"Vùng thân tối; đã đổi belt=unknown và xác nhận trong XML bản cuối",Hà Thanh Tùng
-d22_wa05.jpg,VIS_BBOX: nghi vấn box person chưa bao hết phần chân,ignored,"Đã đối chiếu ảnh phóng to; phần người nhìn thấy nằm trong box; giữ nguyên tọa độ",Hà Thanh Tùng
-d22_wa18.jpg,VIS_BELT: person S3 được gán not_fastened khi thiếu bằng chứng,fixed,"Đã đổi belt=unknown và xác nhận trong bản xuất oms-after (2).zip",Hà Thanh Tùng
-d22_wa18.jpg,VIS_BBOX: nghi vấn box person chưa bao hết phần chân,ignored,"Đã kiểm trên CVAT và xác nhận toàn bộ phần người nhìn thấy nằm trong box; giữ nguyên tọa độ",Hà Thanh Tùng
-d22_wa04.jpg,VIS_OCCLUDED: child_seat S3 bị che nhưng occluded=false,fixed,"Đã bật occluded=true vì trẻ che một phần ghế; xác nhận trong XML bản cuối",Hà Thanh Tùng
-d22_wa05.jpg,VIS_OCCLUDED: child_seat S3 bị che nhưng occluded=false,fixed,"Đã bật occluded=true vì trẻ che một phần ghế; xác nhận trong XML bản cuối",Hà Thanh Tùng
-d22_wa08.jpg,VIS_OCCLUDED: child_seat S3 bị che nhưng occluded=false,fixed,"Đã bật occluded=true vì trẻ che một phần ghế; xác nhận trong XML bản cuối",Hà Thanh Tùng
-d22_wa15.jpg,VIS_OCCLUDED: child_seat S5 bị che nhưng occluded=false,fixed,"Đã bật occluded=true vì trẻ che một phần ghế; xác nhận trong XML bản cuối",Hà Thanh Tùng
-d22_wa04.jpg,R_CHILD_REVIEW_FLAG: box child chưa bật can_review,fixed,"XML bản cuối có can_review=true; giữ cờ để đánh dấu trường hợp trẻ cần review; R_PENDING còn lại là thông báo cờ đã bật",Hà Thanh Tùng
-d22_wa05.jpg,R_CHILD_REVIEW_FLAG: box child chưa bật can_review,fixed,"XML bản cuối có can_review=true; giữ cờ để đánh dấu trường hợp trẻ cần review; R_PENDING còn lại là thông báo cờ đã bật",Hà Thanh Tùng
-d22_wa08.jpg,R_CHILD_REVIEW_FLAG: box child chưa bật can_review,fixed,"XML bản cuối có can_review=true; giữ cờ để đánh dấu trường hợp trẻ cần review; R_PENDING còn lại là thông báo cờ đã bật",Hà Thanh Tùng
-d22_wa13.jpg,R_CHILD_REVIEW_FLAG: box child chưa bật can_review,fixed,"XML bản cuối có can_review=true; giữ cờ để đánh dấu trường hợp trẻ cần review; R_PENDING còn lại là thông báo cờ đã bật",Hà Thanh Tùng
-d22_wa17.jpg,R_CHILD_REVIEW_FLAG: box child chưa bật can_review,fixed,"XML bản cuối có can_review=true; giữ cờ để đánh dấu trường hợp trẻ cần review; R_PENDING còn lại là thông báo cờ đã bật",Hà Thanh Tùng
-d22_wa18.jpg,R_CHILD_REVIEW_FLAG: box child chưa bật can_review,fixed,"XML bản cuối có can_review=true; giữ cờ để đánh dấu trường hợp trẻ cần review; R_PENDING còn lại là thông báo cờ đã bật",Hà Thanh Tùng
-d22_wa20.jpg,R_CHILD_REVIEW_FLAG: box child chưa bật can_review,fixed,"XML bản cuối có can_review=true; giữ cờ để đánh dấu trường hợp trẻ cần review; R_PENDING còn lại là thông báo cờ đã bật",Hà Thanh Tùng
-d22_wa09.jpg,R_SCOPE: skeleton có dưới 6 điểm visible,ignored,"Đã đối chiếu ảnh; người cúi sát mép phải và nhiều khớp bị che; giữ skeleton ở UNCERTAIN_SCOPE; không đổi điểm thành visible khi thiếu căn cứ; đề nghị Coach đối chiếu khi chấm",Hà Thanh Tùng
+d22_wa15.jpg,VIS_AGE: person S5 bị gán adult và chưa bật can_review,fixed,Đã sửa age=child và bật can_review=true cho trẻ ngồi trên ghế trẻ em S5; xác nhận trong XML bản cuối,Hà Thanh Tùng
+d22_wa05.jpg,VIS_BELT: person S3 được gán not_fastened khi thiếu bằng chứng,fixed,Vùng thân tối; đã đổi belt=unknown và xác nhận trong XML bản cuối,Hà Thanh Tùng
+d22_wa05.jpg,VIS_BBOX: nghi vấn box person chưa bao hết phần chân,ignored,Đã đối chiếu ảnh phóng to; phần người nhìn thấy nằm trong box; giữ nguyên tọa độ,Hà Thanh Tùng
+d22_wa18.jpg,VIS_BELT: person S3 được gán not_fastened khi thiếu bằng chứng,fixed,Đã đổi belt=unknown và xác nhận trong bản xuất oms-after (2).zip,Hà Thanh Tùng
+d22_wa18.jpg,VIS_BBOX: nghi vấn box person chưa bao hết phần chân,ignored,Đã kiểm trên CVAT và xác nhận toàn bộ phần người nhìn thấy nằm trong box; giữ nguyên tọa độ,Hà Thanh Tùng
+d22_wa04.jpg,VIS_OCCLUDED: child_seat S3 bị che nhưng occluded=false,fixed,Đã bật occluded=true vì trẻ che một phần ghế; xác nhận trong XML bản cuối,Hà Thanh Tùng
+d22_wa05.jpg,VIS_OCCLUDED: child_seat S3 bị che nhưng occluded=false,fixed,Đã bật occluded=true vì trẻ che một phần ghế; xác nhận trong XML bản cuối,Hà Thanh Tùng
+d22_wa08.jpg,VIS_OCCLUDED: child_seat S3 bị che nhưng occluded=false,fixed,Đã bật occluded=true vì trẻ che một phần ghế; xác nhận trong XML bản cuối,Hà Thanh Tùng
+d22_wa15.jpg,VIS_OCCLUDED: child_seat S5 bị che nhưng occluded=false,fixed,Đã bật occluded=true vì trẻ che một phần ghế; xác nhận trong XML bản cuối,Hà Thanh Tùng
+d22_wa04.jpg,R_CHILD_REVIEW_FLAG: box child chưa bật can_review,fixed,XML bản cuối có can_review=true; giữ cờ để đánh dấu trường hợp trẻ cần review; R_PENDING còn lại là thông báo cờ đã bật,Hà Thanh Tùng
+d22_wa05.jpg,R_CHILD_REVIEW_FLAG: box child chưa bật can_review,fixed,XML bản cuối có can_review=true; giữ cờ để đánh dấu trường hợp trẻ cần review; R_PENDING còn lại là thông báo cờ đã bật,Hà Thanh Tùng
+d22_wa08.jpg,R_CHILD_REVIEW_FLAG: box child chưa bật can_review,fixed,XML bản cuối có can_review=true; giữ cờ để đánh dấu trường hợp trẻ cần review; R_PENDING còn lại là thông báo cờ đã bật,Hà Thanh Tùng
+d22_wa13.jpg,R_CHILD_REVIEW_FLAG: box child chưa bật can_review,fixed,XML bản cuối có can_review=true; giữ cờ để đánh dấu trường hợp trẻ cần review; R_PENDING còn lại là thông báo cờ đã bật,Hà Thanh Tùng
+d22_wa17.jpg,R_CHILD_REVIEW_FLAG: box child chưa bật can_review,fixed,XML bản cuối có can_review=true; giữ cờ để đánh dấu trường hợp trẻ cần review; R_PENDING còn lại là thông báo cờ đã bật,Hà Thanh Tùng
+d22_wa18.jpg,R_CHILD_REVIEW_FLAG: box child chưa bật can_review,fixed,XML bản cuối có can_review=true; giữ cờ để đánh dấu trường hợp trẻ cần review; R_PENDING còn lại là thông báo cờ đã bật,Hà Thanh Tùng
+d22_wa20.jpg,R_CHILD_REVIEW_FLAG: box child chưa bật can_review,fixed,XML bản cuối có can_review=true; giữ cờ để đánh dấu trường hợp trẻ cần review; R_PENDING còn lại là thông báo cờ đã bật,Hà Thanh Tùng
+d22_wa09.jpg,R_SCOPE: skeleton có dưới 6 điểm visible,ignored,Đã đối chiếu ảnh; người cúi sát mép phải và nhiều khớp bị che; giữ skeleton ở UNCERTAIN_SCOPE; không đổi điểm thành visible khi thiếu căn cứ; đề nghị Coach đối chiếu khi chấm,Hà Thanh Tùng
+d22_wa05.jpg,POSE_SCOPE: dưới 6 điểm visible; chưa có skeleton,ignored,Người review xác nhận dưới 6 điểm visible; nhóm quyết định không gán skeleton do thiếu căn cứ đặt điểm; giữ box person trong OMS; nếu còn mốc đầu thì thuộc UNCERTAIN_SCOPE; đề nghị Coach đối chiếu quyết định scope,Hà Thanh Tùng

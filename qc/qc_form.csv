@@ -1,0 +1,9 @@
+item,question,answer,evidence,reviewer
+1,Mọi person kể cả trẻ đã có box?,yes,"Đã đối chiếu 20 ảnh wa01–wa20 với XML bản cuối; có 20 box person; không phát hiện người bị bỏ sót trong phần quan sát được",Hà Thanh Tùng
+2,Mọi child_seat kể cả ghế trống đã có box?,yes,"Đã đối chiếu 14 box child_seat; các ghế trống ở wa06; wa07; wa16; S5 của wa17 và wa18; S3 của wa20 đều có box",Hà Thanh Tùng
+3,Seat đúng seat map và trùng ghế có lý do?,yes,"Seat khớp vị trí ngồi: S3 trái ảnh; S5 phải ảnh; không thấy người ngồi S4; không có hai person trùng seat; person và child_seat cùng seat là hợp lệ",Hà Thanh Tùng
+4,Age có căn cứ và ca nghi trẻ đã can_review?,yes,"wa15 person S5 đã sửa adult thành child và bật can_review; cả 8 box child ở wa04; wa05; wa08; wa13; wa15; wa17; wa18; wa20 đều đã bật can_review",Hà Thanh Tùng
+5,Belt khớp bằng chứng nhìn thấy?,yes,"Đã đối chiếu nhãn belt với phần quan sát được; wa05 và wa18 dùng unknown do thiếu bằng chứng rõ; các person khác giữ nhãn theo vùng quan sát",Hà Thanh Tùng
+6,Item đủ cỡ và không phải bộ phận xe?,yes,"Đã kiểm 5 item: hai túi ở wa10; hộp ở wa12; túi xách ở wa13; ba lô ở wa19; đều là đồ rời và cạnh ngắn từ 20 px trở lên",Hà Thanh Tùng
+7,Box ôm phần nhìn thấy và occluded đúng?,yes,"Đã sửa occluded cho child_seat ở wa04; wa05; wa08; wa15; đã đối chiếu wa05 và xác nhận wa18 bao hết phần người nhìn thấy; giữ nguyên box của hai ảnh",Hà Thanh Tùng
+8,Đã lưu và export XML đủ thuộc tính?,yes,"Đã xuất CVAT for images 1.1; OMS đúng 20 ảnh; Pose đúng 8 ảnh; bản cuối có 39 box và 9 skeleton; checker ghi 0 ERROR và 9 REVIEW gồm 8 R_PENDING và 1 R_SCOPE",Hà Thanh Tùng

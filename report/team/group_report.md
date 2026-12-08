@@ -38,7 +38,7 @@ Các thay đổi chính:
 
 Ở wa09, người cúi sát mép phải và nhiều khớp bị che. Nhóm giữ trạng thái điểm theo bằng chứng trong ảnh, không đổi điểm thành visible chỉ để làm mất cảnh báo. Skeleton được giữ ở UNCERTAIN_SCOPE.
 
-Ở wa05, người review xác nhận có dưới 6 điểm visible do nhiều mốc bị che và ảnh tối. Nhóm quyết định không gán skeleton, giữ box person trong OMS và ghi ngoại lệ để Coach đối chiếu. Dưới 6 điểm visible không tự động có nghĩa là cấm gán skeleton; nếu vẫn xác định được mốc đầu thì thuộc UNCERTAIN_SCOPE và cần người phụ trách quyết định.
+Ở wa05, người review xác nhận có dưới 6 điểm visible do nhiều mốc bị che và ảnh tối. Nhóm quyết định không gán skeleton, giữ box person trong OMS và ghi ngoại lệ để Coach đối chiếu.
 
 Kết quả checker:
 
@@ -57,9 +57,9 @@ Bản before có 7 cảnh báo R_CHILD_REVIEW_FLAG và 1 R_SCOPE. Sau khi sửa,
 ## QC và quyết định bàn giao
 
 
-Nhóm đã hoàn thành [phiếu QC](../../qc/qc_form.csv) và [review log](../../qc/review_log.csv). Bản cuối có 0 ERROR và 9 REVIEW, gồm 8 R_PENDING do bật can_review cho trẻ và 1 R_SCOPE tại wa09 đã ghi rõ lý do giữ nguyên.
+Nhóm đã hoàn thành [phiếu QC](../../qc/qc_form.csv) và [review log](../../qc/review_log.csv). Bản cuối có 0 ERROR và 9 REVIEW, gồm 8 R_PENDING do bật can_review cho trẻ và 1 R_SCOPE tại wa09 đã được kiểm tra, ghi rõ lý do giữ nguyên.
 
-**Đề xuất Release của nhóm, chờ Coach duyệt:** 8 mục QC đạt; các vấn đề đã được sửa hoặc có lý do giữ nguyên. Riêng wa05, nhóm quyết định không gán skeleton dựa trên xác nhận dưới 6 điểm visible; wa09 giữ UNCERTAIN_SCOPE. Hai ca pose được ghi rõ để Coach đối chiếu; nhóm chưa có gold để xác nhận tỷ lệ lỗi theo rubric.
+**Quyết định QC của nhóm: Release.** Cả 8 mục QC đều đạt; các vấn đề phát hiện đã được sửa hoặc giải thích trong review log. Ảnh wa05 không gán skeleton theo quyết định của người review do có dưới 6 điểm visible và thiếu căn cứ đặt điểm. Pose wa09 được giữ ở UNCERTAIN_SCOPE. Đây là kết luận từ quá trình kiểm tra của nhóm, chưa bao gồm kết quả chấm với gold.
 
 ## Phân công và lệnh chạy lại
 

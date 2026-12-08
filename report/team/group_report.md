@@ -22,16 +22,16 @@ Nhóm lưu bản gán trước review trong `exports/before/` và bản cuối t
 
 Các thay đổi chính:
 
-| Ảnh                                      | Vấn đề phát hiện                                         | Cách xử lý                                          |
-| ---------------------------------------- | -------------------------------------------------------- | --------------------------------------------------- |
-| wa04, wa05, wa08, wa13, wa17, wa18, wa20 | Box có nhãn child chưa bật can_review                    | Kiểm lại nhãn tuổi và bật can_review                |
-| wa15                                     | Trẻ ở ghế S5 bị gán adult và chưa bật can_review         | Sửa age thành child và bật can_review               |
-| wa04, wa05, wa08                         | Child_seat S3 bị trẻ che một phần nhưng occluded=false   | Bật occluded=true                                   |
-| wa15                                     | Child_seat S5 bị trẻ che một phần nhưng occluded=false   | Bật occluded=true                                   |
-| wa05, wa18                               | Chưa đủ bằng chứng rõ để xác định trạng thái dây an toàn | Đổi belt thành unknown                              |
-| wa05, wa18                               | Có nghi vấn box chưa bao hết phần chân                   | Kiểm lại phần người nhìn thấy và giữ nguyên box     |
-| wa05 | Person có dưới 6 điểm visible theo xác nhận của người review | Nhóm quyết định không gán skeleton do thiếu căn cứ đặt điểm; giữ box OMS và đề nghị Coach đối chiếu scope |
-| wa09                                     | Skeleton có dưới 6 điểm visible                          | Giữ UNCERTAIN_SCOPE và ghi lý do để Coach đối chiếu |
+| Ảnh                                      | Vấn đề phát hiện                                             | Cách xử lý                                                                                                |
+| ---------------------------------------- | ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
+| wa04, wa05, wa08, wa13, wa17, wa18, wa20 | Box có nhãn child chưa bật can_review                        | Kiểm lại nhãn tuổi và bật can_review                                                                      |
+| wa15                                     | Trẻ ở ghế S5 bị gán adult và chưa bật can_review             | Sửa age thành child và bật can_review                                                                     |
+| wa04, wa05, wa08                         | Child_seat S3 bị trẻ che một phần nhưng occluded=false       | Bật occluded=true                                                                                         |
+| wa15                                     | Child_seat S5 bị trẻ che một phần nhưng occluded=false       | Bật occluded=true                                                                                         |
+| wa05, wa18                               | Chưa đủ bằng chứng rõ để xác định trạng thái dây an toàn     | Đổi belt thành unknown                                                                                    |
+| wa05, wa18                               | Có nghi vấn box chưa bao hết phần chân                       | Kiểm lại phần người nhìn thấy và giữ nguyên box                                                           |
+| wa05                                     | Person có dưới 6 điểm visible theo xác nhận của người review | Nhóm quyết định không gán skeleton do thiếu căn cứ đặt điểm; giữ box OMS và đề nghị Coach đối chiếu scope |
+| wa09                                     | Skeleton có dưới 6 điểm visible                              | Giữ UNCERTAIN_SCOPE và ghi lý do để Coach đối chiếu                                                       |
 
 Ở wa05 và wa18, nhóm kiểm lại phạm vi box trên CVAT và xác nhận phần người nhìn thấy đã nằm trong box. Vì vậy, nhóm giữ nguyên tọa độ thay vì mở rộng theo phần không quan sát được.
 
@@ -108,7 +108,4 @@ Pose coverage: 1 image/seat case(s) need human review.
 
 Theo quyết định của reviewer ghi trong `qc/review_log.csv`, person S3 tại wa05
 có dưới 6 điểm visible và thiếu căn cứ đặt điểm nên nhóm không gán skeleton,
-giữ box OMS và đề nghị Coach đối chiếu scope. Công cụ vẫn báo ca này vì chỉ
-đếm person/skeleton, không đọc quyết định miễn gán trong review log.
-Công cụ không tự quyết định scope, không đánh giá chất lượng tọa độ và không
-xác định danh tính khi nhiều person cùng ghế; reviewer vẫn cần kiểm trên ảnh gốc.
+giữ box OMS

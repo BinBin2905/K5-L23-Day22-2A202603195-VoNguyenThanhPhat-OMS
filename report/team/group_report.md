@@ -16,22 +16,21 @@ Bài làm gồm OMS trên 20 ảnh và pose trên 8 ảnh: wa01, wa03, wa04, wa0
 
 ## Before/after và ca khó
 
-
 Nhóm lưu bản gán trước review trong `exports/before/` và bản cuối trong `exports/after/`. Mỗi thư mục gồm hai tệp `oms.xml` và `pose.xml`.
 
 Ở lượt kiểm tra thứ hai, nhóm rà soát lại cả task OMS và Pose, đối chiếu nhãn với ảnh và ghi các vấn đề vào review log. Bản before được giữ nguyên để làm bằng chứng trước khi sửa.
 
 Các thay đổi chính:
 
-| Ảnh | Vấn đề phát hiện | Cách xử lý |
-|---|---|---|
-| wa04, wa05, wa08, wa13, wa17, wa18, wa20 | Box có nhãn child chưa bật can_review | Kiểm lại nhãn tuổi và bật can_review |
-| wa15 | Trẻ ở ghế S5 bị gán adult và chưa bật can_review | Sửa age thành child và bật can_review |
-| wa04, wa05, wa08 | Child_seat S3 bị trẻ che một phần nhưng occluded=false | Bật occluded=true |
-| wa15 | Child_seat S5 bị trẻ che một phần nhưng occluded=false | Bật occluded=true |
-| wa05, wa18 | Chưa đủ bằng chứng rõ để xác định trạng thái dây an toàn | Đổi belt thành unknown |
-| wa05, wa18 | Có nghi vấn box chưa bao hết phần chân | Kiểm lại phần người nhìn thấy và giữ nguyên box |
-| wa09 | Skeleton có dưới 6 điểm visible | Giữ UNCERTAIN_SCOPE và ghi lý do để Coach đối chiếu |
+| Ảnh                                      | Vấn đề phát hiện                                         | Cách xử lý                                          |
+| ---------------------------------------- | -------------------------------------------------------- | --------------------------------------------------- |
+| wa04, wa05, wa08, wa13, wa17, wa18, wa20 | Box có nhãn child chưa bật can_review                    | Kiểm lại nhãn tuổi và bật can_review                |
+| wa15                                     | Trẻ ở ghế S5 bị gán adult và chưa bật can_review         | Sửa age thành child và bật can_review               |
+| wa04, wa05, wa08                         | Child_seat S3 bị trẻ che một phần nhưng occluded=false   | Bật occluded=true                                   |
+| wa15                                     | Child_seat S5 bị trẻ che một phần nhưng occluded=false   | Bật occluded=true                                   |
+| wa05, wa18                               | Chưa đủ bằng chứng rõ để xác định trạng thái dây an toàn | Đổi belt thành unknown                              |
+| wa05, wa18                               | Có nghi vấn box chưa bao hết phần chân                   | Kiểm lại phần người nhìn thấy và giữ nguyên box     |
+| wa09                                     | Skeleton có dưới 6 điểm visible                          | Giữ UNCERTAIN_SCOPE và ghi lý do để Coach đối chiếu |
 
 Ở wa05 và wa18, nhóm kiểm lại phạm vi box trên CVAT và xác nhận phần người nhìn thấy đã nằm trong box. Vì vậy, nhóm giữ nguyên tọa độ thay vì mở rộng theo phần không quan sát được.
 
@@ -39,24 +38,28 @@ Các thay đổi chính:
 
 Kết quả checker:
 
-| Nội dung | Before | After |
-|---|---:|---:|
-| Số ảnh sau chuẩn hóa chung OMS và Pose | 20 | 20 |
-| Số box | 39 | 39 |
-| Số skeleton | 9 | 9 |
-| ERROR | 0 | 0 |
-| REVIEW | 8 | 9 |
+| Nội dung                               | Before | After |
+| -------------------------------------- | -----: | ----: |
+| Số ảnh sau chuẩn hóa chung OMS và Pose |     20 |    20 |
+| Số box                                 |     39 |    39 |
+| Số skeleton                            |      9 |     9 |
+| ERROR                                  |      0 |     0 |
+| REVIEW                                 |      8 |     9 |
 
-Bản cuối gồm 20 box person, 14 box child_seat và 5 box item. Có 9 skeleton trên 8 ảnh pose vì một ảnh có thể có nhiều người.
+Bản cuối gồm 20 box person, 14 box child_seat và 5 box item. XML Pose chứa 8 ảnh,
+nhưng mới có 9 skeleton trên 7 ảnh: wa03 và wa08 có hai skeleton mỗi ảnh;
+wa05 chưa có skeleton và cần reviewer xác nhận scope, ghi bằng chứng hoặc bổ sung nhãn.
 
 Bản before có 7 cảnh báo R_CHILD_REVIEW_FLAG và 1 R_SCOPE. Sau khi sửa, bản after có 8 R_PENDING do các box trẻ đã bật can_review và 1 R_SCOPE tại wa09. Vì vậy, số REVIEW tăng từ 8 lên 9 không có nghĩa là số lỗi tăng.
 
 ## QC và quyết định bàn giao
 
-
 Nhóm đã hoàn thành [phiếu QC](../../qc/qc_form.csv) và [review log](../../qc/review_log.csv). Bản cuối có 0 ERROR và 9 REVIEW, gồm 8 R_PENDING do bật can_review cho trẻ và 1 R_SCOPE tại wa09 đã ghi rõ lý do giữ nguyên.
 
-**Đề xuất Release:** 8 mục QC đạt; các vấn đề đã được sửa hoặc có bằng chứng giữ nguyên. Coach đối chiếu gold và duyệt quyết định cuối cùng.
+**Đề xuất Hold:** checker hiện có ghi nhận 0 ERROR và phiếu QC đã điền đủ 8 mục,
+nhưng công cụ bonus phát hiện person S3 tại wa05 chưa có skeleton và chưa có
+bằng chứng về scope. Cần reviewer xử lý ca này trước khi đề xuất Release.
+Coach đối chiếu gold và duyệt quyết định cuối cùng.
 
 ## Phân công và lệnh chạy lại
 
@@ -84,3 +87,25 @@ python -m oms_lab verify-submission
 ```
 
 Võ Nguyễn Thành Phát kiểm tra đủ tệp, tổng hợp báo cáo và thực hiện commit, push, tạo tag nộp bài.
+
+### Bonus — Công cụ kiểm thiếu pose
+
+Mã: [src/check_pose_coverage.py](../../src/check_pose_coverage.py).
+Hướng dẫn và giới hạn: [src/README.md](../../src/README.md).
+Test: [tests/test_pose_coverage.py](../../tests/test_pose_coverage.py).
+
+```powershell
+python -m src.check_pose_coverage
+python -m pytest tests/test_pose_coverage.py -q
+```
+
+Sau khi kiểm định dạng bài nộp, công cụ đếm person và skeleton cùng ảnh/cùng ghế
+trên danh sách `pose_required=true`. Một skeleton không được tính cho hai person.
+Kết quả trên XML hiện tại:
+
+```text
+REVIEW_MISSING_POSE d22_wa05.jpg seat=S3 person=1 pose=0 missing=1
+Pose coverage: 1 image/seat case(s) need human review.
+```
+
+Reviewer mở ảnh wa05, kiểm person S3 theo guideline scope và feedback là không đủ điểm để đánh.

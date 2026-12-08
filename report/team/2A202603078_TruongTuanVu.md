@@ -7,26 +7,27 @@
 - Gói đề: class-a
 
 ## Phần việc phụ trách
+Tôi phụ trách gán độc lập lần hai cho OMS trên wa08, wa11, wa13, wa15, wa17 và pose trên wa08, wa13, wa20. Lượt gán được thực hiện trong buổi sáng theo phạm vi nhóm phân công, giữ bản riêng để reviewer đối chiếu.
 
-Tôi phụ trách review, kiểm tra QC và ghi nhận các vấn đề trong qc/qc_form.csv, qc/review_log.csv. Tôi chạy checker, đối chiếu bản trước và sau review, tổng hợp kết quả vào báo cáo nhóm và đề xuất quyết định bàn giao.
+Với OMS, tôi kiểm lớp person, child_seat, item, phạm vi box và các thuộc tính seat, age, belt, can_review. Với pose, tôi kiểm đủ ID 1–17 theo phía ảnh, thuộc tính seat và trạng thái visible, occluded, outside.
 
 ## Đóng góp và kiểm chéo
 
-Tôi rà soát 20 ảnh OMS theo 8 câu hỏi QC và kiểm các trường hợp cần xem lại trong task Pose. Tôi đối chiếu kết quả checker với ảnh, ghi lý do sửa hoặc giữ nguyên nhãn trong review log.
+Sau khi hoàn thành lượt gán, tôi bàn giao kết quả để Hà Thanh Tùng đối chiếu với bản đầu. Tôi phối hợp xem lại các trường hợp khác nhau và thống nhất cách xử lý theo ảnh và guideline.
 
-Qua review, nhóm sửa nhãn tuổi của trẻ tại wa15, bật can_review cho các box trẻ và bổ sung Occluded cho ghế trẻ em tại wa04, wa05, wa08, wa15. Nhãn belt ở wa05 và wa18 được đổi thành unknown do thiếu bằng chứng rõ. Hai box person tại wa05 và wa18 được giữ nguyên sau khi kiểm phần người nhìn thấy.
+Trong phạm vi ảnh phụ trách, kết quả review chung của nhóm gồm sửa tuổi của person S5 tại wa15 thành child, bật can_review cho các box trẻ và bổ sung Occluded cho child_seat bị người che tại wa08, wa15.
 
-Với pose wa09, người cúi sát mép phải và nhiều khớp bị che. Tôi ghi nhận lý do giữ UNCERTAIN_SCOPE để Coach đối chiếu khi chấm.
-
-Sau khi kiểm lại, bản cuối có 0 ERROR và 9 REVIEW. Tôi hoàn thành phiếu QC, review log và tổng hợp kết quả trong group_report.md.
+Với pose wa08, wa13 và wa20, tôi tập trung kiểm vị trí các mốc, tránh nhầm phía ảnh và giữ trạng thái điểm theo phần quan sát được. Kết quả thống nhất được đưa vào bản XML sau review.
 
 ## Bằng chứng
 
-- Phiếu kiểm tra 8 mục: qc/qc_form.csv.
-- Các vấn đề và cách xử lý: qc/review_log.csv.
-- XML trước review: exports/before/oms.xml và exports/before/pose.xml.
-- XML sau review: exports/after/oms.xml và exports/after/pose.xml.
-- Kết quả checker: reports/after/summary.json và reports/after/issues.csv.
-- Báo cáo nhóm: report/team/group_report.md.
-- Ca khó: nhãn tuổi wa15; belt và box wa05, wa18; pose wa09.
-- Thông tin phân công: TEAM.md.
+- Phạm vi gán độc lập OMS: d22_wa08.jpg, d22_wa11.jpg, d22_wa13.jpg, d22_wa15.jpg, d22_wa17.jpg.
+- Phạm vi gán độc lập pose: d22_wa08.jpg, d22_wa13.jpg, d22_wa20.jpg.
+- Bản gán độc lập: các tệp xuất trong lượt làm buổi sáng được bàn giao cho reviewer.
+- Người đối chiếu: Hà Thanh Tùng.
+- wa08: bản cuối đã bật can_review cho box trẻ và Occluded cho child_seat S3.
+- wa13, wa17: bản cuối đã bật can_review cho box trẻ.
+- wa15: person S5 được sửa thành child và bật can_review; child_seat S5 được bật Occluded.
+- Bản nhãn trước review: exports/before/oms.xml và exports/before/pose.xml.
+- Bản nhãn thống nhất sau review: exports/after/oms.xml và exports/after/pose.xml.
+- Phân công nhóm: TEAM.md.

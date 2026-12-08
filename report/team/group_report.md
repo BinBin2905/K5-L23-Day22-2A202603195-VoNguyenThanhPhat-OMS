@@ -30,11 +30,14 @@ Các thay đổi chính:
 | wa15                                     | Child_seat S5 bị trẻ che một phần nhưng occluded=false   | Bật occluded=true                                   |
 | wa05, wa18                               | Chưa đủ bằng chứng rõ để xác định trạng thái dây an toàn | Đổi belt thành unknown                              |
 | wa05, wa18                               | Có nghi vấn box chưa bao hết phần chân                   | Kiểm lại phần người nhìn thấy và giữ nguyên box     |
+| wa05 | Person có dưới 6 điểm visible theo xác nhận của người review | Nhóm quyết định không gán skeleton do thiếu căn cứ đặt điểm; giữ box OMS và đề nghị Coach đối chiếu scope |
 | wa09                                     | Skeleton có dưới 6 điểm visible                          | Giữ UNCERTAIN_SCOPE và ghi lý do để Coach đối chiếu |
 
 Ở wa05 và wa18, nhóm kiểm lại phạm vi box trên CVAT và xác nhận phần người nhìn thấy đã nằm trong box. Vì vậy, nhóm giữ nguyên tọa độ thay vì mở rộng theo phần không quan sát được.
 
 Ở wa09, người cúi sát mép phải và nhiều khớp bị che. Nhóm giữ trạng thái điểm theo bằng chứng trong ảnh, không đổi điểm thành visible chỉ để làm mất cảnh báo. Skeleton được giữ ở UNCERTAIN_SCOPE.
+
+Ở wa05, người review xác nhận có dưới 6 điểm visible do nhiều mốc bị che và ảnh tối. Nhóm quyết định không gán skeleton, giữ box person trong OMS và ghi ngoại lệ để Coach đối chiếu.
 
 Kết quả checker:
 
@@ -46,20 +49,15 @@ Kết quả checker:
 | ERROR                                  |      0 |     0 |
 | REVIEW                                 |      8 |     9 |
 
-Bản cuối gồm 20 box person, 14 box child_seat và 5 box item. XML Pose chứa 8 ảnh,
-nhưng mới có 9 skeleton trên 7 ảnh: wa03 và wa08 có hai skeleton mỗi ảnh;
-wa05 chưa có skeleton và cần reviewer xác nhận scope, ghi bằng chứng hoặc bổ sung nhãn.
+Bản cuối gồm 20 box person, 14 box child_seat và 5 box item. File Pose chứa đủ 8 ảnh theo danh sách yêu cầu; 7 ảnh có tổng cộng 9 skeleton, riêng wa05 không có skeleton theo quyết định review nêu trên.
 
 Bản before có 7 cảnh báo R_CHILD_REVIEW_FLAG và 1 R_SCOPE. Sau khi sửa, bản after có 8 R_PENDING do các box trẻ đã bật can_review và 1 R_SCOPE tại wa09. Vì vậy, số REVIEW tăng từ 8 lên 9 không có nghĩa là số lỗi tăng.
 
 ## QC và quyết định bàn giao
 
-Nhóm đã hoàn thành [phiếu QC](../../qc/qc_form.csv) và [review log](../../qc/review_log.csv). Bản cuối có 0 ERROR và 9 REVIEW, gồm 8 R_PENDING do bật can_review cho trẻ và 1 R_SCOPE tại wa09 đã ghi rõ lý do giữ nguyên.
+Nhóm đã hoàn thành [phiếu QC](../../qc/qc_form.csv) và [review log](../../qc/review_log.csv). Bản cuối có 0 ERROR và 9 REVIEW, gồm 8 R_PENDING do bật can_review cho trẻ và 1 R_SCOPE tại wa09 đã được kiểm tra, ghi rõ lý do giữ nguyên.
 
-**Đề xuất Hold:** checker hiện có ghi nhận 0 ERROR và phiếu QC đã điền đủ 8 mục,
-nhưng công cụ bonus phát hiện person S3 tại wa05 chưa có skeleton và chưa có
-bằng chứng về scope. Cần reviewer xử lý ca này trước khi đề xuất Release.
-Coach đối chiếu gold và duyệt quyết định cuối cùng.
+**Quyết định QC của nhóm: Release.** Cả 8 mục QC đều đạt; các vấn đề phát hiện đã được sửa hoặc giải thích trong review log. Ảnh wa05 không gán skeleton theo quyết định của người review do có dưới 6 điểm visible và thiếu căn cứ đặt điểm. Pose wa09 được giữ ở UNCERTAIN_SCOPE. Đây là kết luận từ quá trình kiểm tra của nhóm, chưa bao gồm kết quả chấm với gold; Coach đối chiếu và duyệt quyết định cuối cùng.
 
 ## Phân công và lệnh chạy lại
 
@@ -108,4 +106,9 @@ REVIEW_MISSING_POSE d22_wa05.jpg seat=S3 person=1 pose=0 missing=1
 Pose coverage: 1 image/seat case(s) need human review.
 ```
 
-Reviewer mở ảnh wa05, kiểm person S3 theo guideline scope và feedback là không đủ điểm để đánh.
+Theo quyết định của reviewer ghi trong `qc/review_log.csv`, person S3 tại wa05
+có dưới 6 điểm visible và thiếu căn cứ đặt điểm nên nhóm không gán skeleton,
+giữ box OMS và đề nghị Coach đối chiếu scope. Công cụ vẫn báo ca này vì chỉ
+đếm person/skeleton, không đọc quyết định miễn gán trong review log.
+Công cụ không tự quyết định scope, không đánh giá chất lượng tọa độ và không
+xác định danh tính khi nhiều person cùng ghế; reviewer vẫn cần kiểm trên ảnh gốc.
